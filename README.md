@@ -41,6 +41,10 @@ Open http://localhost:5173. The Vite dev server forwards `/api` requests to the 
 cd backend && uv run pytest
 ```
 
+## Synthetic profiles
+
+`backend/data/profiles.json` holds 18 synthetic profiles: 4 affected, 4 not affected, 3 excepted, 3 can't tell, and 4 whose outcome depends on how "two years" is read. Each profile's intended outcome is listed in [`backend/data/README.md`](backend/data/README.md).
+
 ## Layout
 
 ```
@@ -52,6 +56,7 @@ backend/
     policies/       sample policy documents (synthetic)
     expected_rules/ hand-written rules, used to check extraction
     cache/          cached LLM responses
+    profiles.json   synthetic profiles
   tests/
 frontend/           Vite + React UI
 docs/               write-up, time log, AI usage notes
