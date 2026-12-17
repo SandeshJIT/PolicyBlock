@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 from pydantic import ValidationError
 
-from core.profile import Profile, StatusInterval
+from core.profile import Profile, Status, StatusInterval
 
 SAMPLE = {
     "person_id": "P001",
@@ -21,12 +21,13 @@ SAMPLE = {
 def test_valid_sample_profile_loads():
     profile = Profile.model_validate(SAMPLE)
     assert profile.status_history[0].start == date(2024, 8, 20)
+    assert profile.status_history[1].status is Status.F1_OPT
     assert profile.status_history[1].end is None
 
 
 def test_interval_with_end_before_start_is_rejected():
     with pytest.raises(ValidationError, match="before start"):
-        StatusInterval(status="F-1", start=date(2026, 6, 1), end=date(2026, 5, 31))
+        StatusInterval(status=Status.F1, start=date(2026, 6, 1), end=date(2026, 5, 31))
 
 
 def test_unknown_status_is_rejected():

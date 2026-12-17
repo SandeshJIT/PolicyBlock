@@ -5,12 +5,24 @@ Profiles hold facts only (dates, statuses, filings). Conclusions such as
 """
 
 from datetime import date
-from typing import Literal
+from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
-Status = Literal["F-1", "F-1 OPT", "F-1 STEM OPT", "H-1B", "J-1", "B-2"]
-PetitionResult = Literal["pending", "approved", "denied"]
+
+class Status(StrEnum):
+    F1 = "F-1"
+    F1_OPT = "F-1 OPT"
+    F1_STEM_OPT = "F-1 STEM OPT"
+    H1B = "H-1B"
+    J1 = "J-1"
+    B2 = "B-2"
+
+
+class PetitionResult(StrEnum):
+    PENDING = "pending"
+    APPROVED = "approved"
+    DENIED = "denied"
 
 
 class _Fact(BaseModel):
@@ -42,7 +54,7 @@ class Exit(_Fact):
 class Petition(_Fact):
     form: str  # e.g. "I-765", "I-129"
     filed_on: date
-    result: PetitionResult = "pending"
+    result: PetitionResult = PetitionResult.PENDING
 
 
 class Profile(_Fact):
