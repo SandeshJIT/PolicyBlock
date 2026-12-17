@@ -1,0 +1,229 @@
+[
+  {
+    "person_id": "P01",
+    "name": "Synthetic Person 01",
+    "status_history": [
+      {"status": "F-1", "start": "2024-08-20", "end": "2026-05-15"},
+      {"status": "F-1 OPT", "start": "2026-06-01"}
+    ],
+    "entries": [{"entered_on": "2024-08-15", "status": "F-1"}],
+    "exits": [],
+    "petitions": [{"form": "I-765", "filed_on": "2026-03-01", "result": "approved"}]
+  },
+  {
+    "person_id": "P02",
+    "name": "Synthetic Person 02",
+    "status_history": [
+      {"status": "F-1", "start": "2022-08-25", "end": "2025-05-15"},
+      {"status": "F-1 OPT", "start": "2025-06-01", "end": "2026-05-31"},
+      {"status": "F-1 STEM OPT", "start": "2026-06-01"}
+    ],
+    "entries": [{"entered_on": "2022-08-20", "status": "F-1"}],
+    "exits": [],
+    "petitions": [
+      {"form": "I-765", "filed_on": "2025-03-01", "result": "approved"},
+      {"form": "I-765", "filed_on": "2026-03-15", "result": "approved"}
+    ]
+  },
+  {
+    "person_id": "P03",
+    "name": "Synthetic Person 03",
+    "status_history": [
+      {"status": "F-1", "start": "2023-01-10", "end": "2026-05-20"},
+      {"status": "F-1 OPT", "start": "2026-07-01"}
+    ],
+    "entries": [{"entered_on": "2023-01-05", "status": "F-1"}],
+    "exits": [],
+    "petitions": [{"form": "I-765", "filed_on": "2026-04-01", "result": "approved"}]
+  },
+  {
+    "person_id": "P04",
+    "name": "Synthetic Person 04",
+    "status_history": [
+      {"status": "F-1", "start": "2024-08-25", "end": "2026-05-10"},
+      {"status": "F-1 OPT", "start": "2026-06-01"}
+    ],
+    "entries": [{"entered_on": "2024-08-20", "status": "F-1"}],
+    "exits": [],
+    "petitions": [
+      {"form": "I-765", "filed_on": "2026-02-20", "result": "approved"},
+      {"form": "I-129", "filed_on": "2026-04-01", "result": "denied"}
+    ]
+  },
+  {
+    "person_id": "P05",
+    "name": "Synthetic Person 05",
+    "status_history": [
+      {"status": "F-1", "start": "2020-08-25", "end": "2023-05-15"},
+      {"status": "F-1 OPT", "start": "2023-06-01", "end": "2024-05-31"},
+      {"status": "F-1 STEM OPT", "start": "2024-06-01", "end": "2026-09-30"},
+      {"status": "H-1B", "start": "2026-10-01"}
+    ],
+    "entries": [{"entered_on": "2020-08-20", "status": "F-1"}],
+    "exits": [],
+    "petitions": [{"form": "I-129", "filed_on": "2026-04-01", "result": "approved"}]
+  },
+  {
+    "person_id": "P06",
+    "name": "Synthetic Person 06",
+    "status_history": [
+      {"status": "F-1", "start": "2023-08-20", "end": "2025-05-15"},
+      {"status": "F-1 OPT", "start": "2025-06-01", "end": "2026-05-31"}
+    ],
+    "entries": [{"entered_on": "2023-08-15", "status": "F-1"}],
+    "exits": [{"exited_on": "2026-06-15"}],
+    "petitions": [{"form": "I-765", "filed_on": "2025-03-10", "result": "approved"}]
+  },
+  {
+    "person_id": "P07",
+    "name": "Synthetic Person 07",
+    "status_history": [
+      {"status": "F-1", "start": "2025-09-01", "end": "2026-08-31"},
+      {"status": "F-1 OPT", "start": "2026-09-15"}
+    ],
+    "entries": [{"entered_on": "2025-08-25", "status": "F-1"}],
+    "exits": [],
+    "petitions": [{"form": "I-765", "filed_on": "2026-06-15", "result": "approved"}]
+  },
+  {
+    "person_id": "P08",
+    "name": "Synthetic Person 08",
+    "status_history": [
+      {"status": "F-1", "start": "2024-08-20"}
+    ],
+    "entries": [{"entered_on": "2024-08-15", "status": "F-1"}],
+    "exits": [],
+    "petitions": []
+  },
+  {
+    "person_id": "P09",
+    "name": "Synthetic Person 09",
+    "status_history": [
+      {"status": "F-1", "start": "2024-01-15", "end": "2026-05-15"},
+      {"status": "F-1 OPT", "start": "2026-06-01"}
+    ],
+    "entries": [{"entered_on": "2024-01-10", "status": "F-1"}],
+    "exits": [],
+    "petitions": [
+      {"form": "I-765", "filed_on": "2026-03-01", "result": "approved"},
+      {"form": "I-129", "filed_on": "2026-11-15", "result": "pending"}
+    ]
+  },
+  {
+    "person_id": "P10",
+    "name": "Synthetic Person 10",
+    "status_history": [
+      {"status": "F-1", "start": "2022-08-25", "end": "2025-05-15"},
+      {"status": "F-1 OPT", "start": "2025-06-01", "end": "2026-05-31"},
+      {"status": "F-1 STEM OPT", "start": "2026-06-01"}
+    ],
+    "entries": [{"entered_on": "2022-08-20", "status": "F-1"}],
+    "exits": [],
+    "petitions": [
+      {"form": "I-765", "filed_on": "2025-03-01", "result": "approved"},
+      {"form": "I-765", "filed_on": "2026-03-15", "result": "approved"},
+      {"form": "I-129", "filed_on": "2026-10-15", "result": "approved"}
+    ]
+  },
+  {
+    "person_id": "P11",
+    "name": "Synthetic Person 11",
+    "status_history": [
+      {"status": "F-1", "start": "2024-08-20", "end": "2026-05-15"},
+      {"status": "F-1 OPT", "start": "2026-06-01"}
+    ],
+    "entries": [{"entered_on": "2024-08-15", "status": "F-1"}],
+    "exits": [],
+    "petitions": [
+      {"form": "I-765", "filed_on": "2026-03-01", "result": "approved"},
+      {"form": "I-129", "filed_on": "2027-01-20", "result": "pending"}
+    ]
+  },
+  {
+    "person_id": "P12",
+    "name": "Synthetic Person 12",
+    "status_history": [
+      {"status": "F-1", "start": "2024-08-20", "end": "2026-05-15"},
+      {"status": "F-1 OPT", "start": "2026-06-01"}
+    ],
+    "petitions": [{"form": "I-765", "filed_on": "2026-03-01", "result": "approved"}]
+  },
+  {
+    "person_id": "P13",
+    "name": "Synthetic Person 13",
+    "status_history": [
+      {"status": "F-1", "start": "2023-08-20", "end": "2026-05-15"},
+      {"status": "F-1 OPT", "start": "2026-06-01"}
+    ],
+    "entries": [{"entered_on": "2023-08-15", "status": "F-1"}],
+    "exits": []
+  },
+  {
+    "person_id": "P14",
+    "name": "Synthetic Person 14",
+    "status_history": [
+      {"status": "F-1", "start": "2024-01-15", "end": "2026-05-15"},
+      {"status": "F-1 STEM OPT", "start": "2026-06-01"}
+    ]
+  },
+  {
+    "person_id": "P15",
+    "name": "Synthetic Person 15",
+    "status_history": [
+      {"status": "F-1", "start": "2023-08-20", "end": "2026-05-15"},
+      {"status": "F-1 OPT", "start": "2026-06-01"}
+    ],
+    "entries": [
+      {"entered_on": "2023-08-15", "status": "F-1"},
+      {"entered_on": "2026-01-10", "status": "F-1"}
+    ],
+    "exits": [{"exited_on": "2025-12-15"}],
+    "petitions": [{"form": "I-765", "filed_on": "2026-03-01", "result": "approved"}]
+  },
+  {
+    "person_id": "P16",
+    "name": "Synthetic Person 16",
+    "status_history": [
+      {"status": "F-1", "start": "2024-08-20", "end": "2026-05-15"},
+      {"status": "F-1 OPT", "start": "2026-06-01"}
+    ],
+    "entries": [
+      {"entered_on": "2024-08-15", "status": "F-1"},
+      {"entered_on": "2026-07-20", "status": "F-1 OPT"}
+    ],
+    "exits": [{"exited_on": "2026-06-20"}],
+    "petitions": [{"form": "I-765", "filed_on": "2026-03-01", "result": "approved"}]
+  },
+  {
+    "person_id": "P17",
+    "name": "Synthetic Person 17",
+    "status_history": [
+      {"status": "F-1", "start": "2022-08-25", "end": "2025-05-15"},
+      {"status": "F-1 OPT", "start": "2025-06-01", "end": "2026-05-31"},
+      {"status": "F-1 STEM OPT", "start": "2026-06-01"}
+    ],
+    "entries": [
+      {"entered_on": "2022-08-20", "status": "F-1"},
+      {"entered_on": "2027-01-05", "status": "F-1 STEM OPT"}
+    ],
+    "exits": [{"exited_on": "2026-12-01"}],
+    "petitions": [
+      {"form": "I-765", "filed_on": "2025-03-01", "result": "approved"},
+      {"form": "I-765", "filed_on": "2026-03-15", "result": "approved"}
+    ]
+  },
+  {
+    "person_id": "P18",
+    "name": "Synthetic Person 18",
+    "status_history": [
+      {"status": "F-1", "start": "2024-08-05", "end": "2026-05-15"},
+      {"status": "F-1 OPT", "start": "2026-06-01"}
+    ],
+    "entries": [
+      {"entered_on": "2024-08-01", "status": "F-1"},
+      {"entered_on": "2025-08-01", "status": "F-1"}
+    ],
+    "exits": [{"exited_on": "2025-06-01"}],
+    "petitions": [{"form": "I-765", "filed_on": "2026-03-01", "result": "approved"}]
+  }
+]
