@@ -1,0 +1,18 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  background: #fff;
+  color: #111;
+}
+
+main {
+  max-width: 720px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+.note {
+  color: #666;
+  font-size: 0.875rem;
+}
