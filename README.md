@@ -10,16 +10,19 @@ Case study prototype: when an immigration policy changes, identify who is affect
 ## Setup
 
 ```bash
-uv sync
+cd backend && uv sync
+```
+
+```bash
 cd frontend && npm install
 ```
 
 ## Run
 
-Backend (terminal 1, from the repo root):
+Backend (terminal 1):
 
 ```bash
-uv run uvicorn api.main:app --reload
+cd backend && uv run uvicorn api.main:app --reload
 ```
 
 The API is at http://127.0.0.1:8000. Interactive docs are at http://127.0.0.1:8000/docs.
@@ -35,20 +38,21 @@ Open http://localhost:5173. The Vite dev server forwards `/api` requests to the 
 ## Test
 
 ```bash
-uv run pytest
+cd backend && uv run pytest
 ```
 
 ## Layout
 
 ```
-api/                FastAPI app (HTTP layer only)
-core/               deterministic logic, no FastAPI or UI imports
-ai/                 LLM calls, no FastAPI or UI imports
-data/
-  policies/         sample policy documents (synthetic)
-  expected_rules/   hand-written rules, used to check extraction
-  cache/            cached LLM responses
+backend/
+  api/              FastAPI app (HTTP layer only)
+  core/             deterministic logic, no FastAPI or UI imports
+  ai/               LLM calls, no FastAPI or UI imports
+  data/
+    policies/       sample policy documents (synthetic)
+    expected_rules/ hand-written rules, used to check extraction
+    cache/          cached LLM responses
+  tests/
 frontend/           Vite + React UI
 docs/               write-up, time log, AI usage notes
-tests/
 ```
