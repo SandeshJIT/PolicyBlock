@@ -6,8 +6,11 @@ Profiles hold facts only (dates, statuses, filings). Conclusions such as
 
 from datetime import date
 from enum import StrEnum
+from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, TypeAdapter, model_validator
+
+DEFAULT_PROFILES_PATH = Path(__file__).resolve().parent.parent / "data" / "profiles.json"
 
 
 class Status(StrEnum):
@@ -76,3 +79,8 @@ class Profile(_Fact):
                     f"{prev.status} (from {prev.start}) overlaps {nxt.status} (from {nxt.start})"
                 )
         return self
+
+
+def load_profiles(path: Path = DEFAULT_PROFILES_PATH) -> list[Profile]:
+    """Read and validate every profile in a JSON file (a list of profile objects)."""
+    return TypeAdapter(list[Profile]).validate_json(path.read_text())
