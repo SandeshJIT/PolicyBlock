@@ -32,11 +32,14 @@ Tests:
 cd backend && uv run pytest
 ```
 
-## Deploy (Render)
+## Live demo
 
-Live at https://policyblock.onrender.com. It's one free web service: the build makes the React app, and FastAPI serves both the dashboard and the API from one URL. Free services sleep when idle, so the first visit after a break takes about a minute.
+https://policyblock.onrender.com (free Render service: it sleeps when idle, so the first visit takes about a minute).
 
-To set it up, create a **Web Service** from this repo, leave Root Directory empty, and use:
+<details>
+<summary>Deploy settings</summary>
+
+One Render **Web Service** from this repo, with Root Directory left empty. The build makes the React app, and FastAPI serves both the dashboard and the API.
 
 | Setting | Value |
 |---|---|
@@ -44,6 +47,8 @@ To set it up, create a **Web Service** from this repo, leave Root Directory empt
 | Start command | `cd backend && .venv/bin/uvicorn api.main:app --host 0.0.0.0 --port $PORT` |
 | Health check path | `/api/health` |
 | Environment | `UV_PYTHON_DOWNLOADS=never`, and optionally `GEMINI_API_KEY` |
+
+</details>
 
 ## Sample inputs and outputs
 
