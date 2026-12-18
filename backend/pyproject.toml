@@ -5,7 +5,9 @@ description = "Identify who a new immigration policy affects (case study prototy
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.168.3",
+    "google-genai>=3.11.1",
     "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
     "uvicorn>=0.58.0",
 ]
 
