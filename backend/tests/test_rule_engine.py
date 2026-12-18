@@ -82,3 +82,7 @@ def test_batch_result_turns_into_plain_json_for_the_api(rule):
     p13 = data["findings"][12]
     assert p13["verdict"] == "cant_tell"
     assert p13["trace"][-1]["actual"] == "unknown"
+
+
+def test_finding_includes_the_persons_name(rule):
+    assert evaluate(rule, PROFILES["P01"]).name == PROFILES["P01"].name

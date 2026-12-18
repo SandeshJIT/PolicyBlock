@@ -22,6 +22,10 @@ class LLMError(RuntimeError):
     """The model couldn't be called: no key, rate limit, or an API error."""
 
 
+class RateLimitError(LLMError):
+    """Gemini's free-tier limit was reached; trying again later will work."""
+
+
 def complete(prompt: str) -> str:
     """Send one prompt and return the model's reply, asking for JSON."""
     api_key = os.environ.get("GEMINI_API_KEY")
@@ -40,7 +44,7 @@ def complete(prompt: str) -> str:
         )
     except errors.APIError as error:
         if error.code == 429:
-            raise LLMError(
+            raise RateLimitError(
                 "Gemini's free-tier rate limit was reached. Wait a minute "
                 "(or until tomorrow for the daily limit) and try again."
             ) from None
