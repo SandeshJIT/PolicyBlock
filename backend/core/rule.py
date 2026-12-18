@@ -1,6 +1,6 @@
 """Rule model: what the AI drafts from a policy and the admin approves.
 
-A rule says who a policy applies to (applies_if), who is excused (except_if),
+A rule says who a policy applies to (applies_if), who is let off anyway (exceptions),
 what they must do, and by when. Every condition and date carries the verbatim
 quote it came from, so it can be checked against the policy text.
 
@@ -79,7 +79,7 @@ class Block(_Strict):
 
 class Rule(_Strict):
     applies_if: list[Block] = Field(min_length=1)  # in scope if any block holds (OR)
-    except_if: list[Block] = []  # excused if any block holds (OR)
+    exceptions: list[Block] = []  # let off if any block holds (OR)
 
     effective_date: date
     effective_date_quote: NonBlank

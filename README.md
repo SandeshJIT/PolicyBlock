@@ -43,7 +43,7 @@ cd backend && uv run pytest
 
 ## Synthetic profiles
 
-`backend/data/profiles.json` holds 18 synthetic profiles: 4 affected, 4 not affected, 3 excepted, 3 can't tell, and 4 whose outcome depends on how "two years" is read. Each profile's intended outcome is listed in [`backend/data/README.md`](backend/data/README.md).
+`backend/data/profiles.json` holds 18 synthetic profiles: 4 affected, 4 not affected, 3 covered by the exception, 3 can't tell, and 4 whose outcome depends on how "two years" is read. Each profile's intended outcome is listed in [`backend/data/README.md`](backend/data/README.md).
 
 ## Layout
 

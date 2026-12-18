@@ -1,0 +1,54 @@
+{
+  "effective_date": "2027-03-01",
+  "effective_date_quote": "This notice takes effect on March 1, 2027.",
+  "deadline": "2027-06-30",
+  "deadline_quote": "no later than June 30, 2027",
+  "action": "Submit an employment verification to your Designated School Official.",
+  "action_quote": "must submit an employment verification to their Designated School Official",
+  "applies_if": [
+    {
+      "conditions": [
+        {
+          "fact": "status_held_on",
+          "op": "in",
+          "value": [
+            "F-1 OPT",
+            "F-1 STEM OPT"
+          ],
+          "quote": "currently holds F-1 OPT status or F-1 STEM OPT status"
+        },
+        {
+          "fact": "years_in_us_since_last_entry",
+          "op": "gte",
+          "value": 2,
+          "quote": "has been in the United States for two years as of the effective date of this notice",
+          "ambiguous": true,
+          "candidate_facts": [
+            "years_in_us_since_last_entry",
+            "total_years_in_us_across_all_stays"
+          ],
+          "assumption": "Read 'two years' as continuous; it could also mean total time across stays."
+        }
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "conditions": [
+        {
+          "fact": "has_petition_with_form_and_result",
+          "args": {
+            "form": "I-129",
+            "results": [
+              "pending",
+              "approved"
+            ]
+          },
+          "op": "eq",
+          "value": true,
+          "quote": "has a Form I-129 petition that is pending or approved"
+        }
+      ]
+    }
+  ]
+}
