@@ -76,6 +76,10 @@ class NotAPolicyError(ExtractionError):
     """The document isn't a policy."""
 
 
+class PolicyTooLongError(ExtractionError):
+    """The policy is over MAX_POLICY_CHARS, so it isn't sent to the model."""
+
+
 class Unmapped(BaseModel):
     """A requirement the model found but couldn't express with the known facts."""
 
@@ -93,6 +97,13 @@ class _ModelReply(BaseModel):
     def policy_has_a_rule(self) -> "_ModelReply":
         if self.is_policy and self.rule is None:
             raise ValueError("is_policy is true but rule is missing")
+        return self
+
+    @model_validator(mode="after")
+    def only_the_admin_approves(self) -> "_ModelReply":
+        if self.rule:
+            for condition in self.rule.all_conditions():
+                condition.manually_approved = False
         return self
 
 
@@ -119,7 +130,7 @@ def extract_rule(
     cache_dir: Path = CACHE_DIR,
 ) -> ExtractionResult:
     if len(policy_text) > MAX_POLICY_CHARS:
-        raise ExtractionError(
+        raise PolicyTooLongError(
             f"The policy is too long ({len(policy_text)} characters; the limit is {MAX_POLICY_CHARS})."
         )
     prompt = build_prompt(policy_text)

@@ -44,6 +44,7 @@ class Condition(_Strict):
     ambiguous: bool = False
     candidate_facts: list[str] = []
     assumption: NonBlank | None = None
+    manually_approved: bool = False
 
     @field_validator("fact")
     @classmethod
@@ -87,3 +88,10 @@ class Rule(_Strict):
     deadline_quote: NonBlank
     action: NonBlank
     action_quote: NonBlank
+
+    def all_conditions(self) -> list[Condition]:
+        blocks = self.applies_if + self.exceptions
+        return [condition for block in blocks for condition in block.conditions]
+
+    def unapproved_conditions(self) -> list[Condition]:
+        return [condition for condition in self.all_conditions() if not condition.manually_approved]

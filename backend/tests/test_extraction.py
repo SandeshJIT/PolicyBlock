@@ -78,3 +78,9 @@ def test_an_oversized_policy_is_refused_before_calling_the_model(tmp_path):
     with pytest.raises(ExtractionError, match="too long"):
         extract_rule("x" * 100_000, complete=model, cache_dir=tmp_path)
     assert model.prompts == []
+
+
+def test_the_model_cannot_approve_its_own_conditions(rule_data, tmp_path):
+    rule_data["applies_if"][0]["conditions"][0]["manually_approved"] = True
+    result = extract_rule(POLICY_TEXT, complete=FakeModel(good_reply(rule_data)), cache_dir=tmp_path)
+    assert len(result.rule.unapproved_conditions()) == 3

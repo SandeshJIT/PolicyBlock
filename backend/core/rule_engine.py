@@ -41,6 +41,7 @@ class TraceLine(BaseModel):
 
 class Finding(BaseModel):
     person_id: str
+    name: str
     verdict: Verdict
     trace: list[TraceLine]
     missing_fields: list[str]  # only for CANT_TELL
@@ -64,7 +65,13 @@ def evaluate(rule: Rule, profile: Profile) -> Finding:
     exception_applies = _check_blocks("exceptions", rule.exceptions, rule, profile, trace)
     verdict = _VERDICTS[all_of([applies, not_(exception_applies)])]
     missing = _missing_fields(trace, profile) if verdict is Verdict.CANT_TELL else []
-    return Finding(person_id=profile.person_id, verdict=verdict, trace=trace, missing_fields=missing)
+    return Finding(
+        person_id=profile.person_id,
+        name=profile.name,
+        verdict=verdict,
+        trace=trace,
+        missing_fields=missing,
+    )
 
 
 def evaluate_all(rule: Rule, profiles: list[Profile]) -> BatchResult:

@@ -52,3 +52,16 @@ def test_ambiguous_condition_needs_candidates_and_an_assumption(rule_data, chang
     two_years_condition(rule_data).update(change)
     with pytest.raises(ValidationError, match=message):
         Rule.model_validate(rule_data)
+
+
+def test_conditions_start_unapproved(rule_data):
+    rule = Rule(**rule_data)
+    assert len(rule.unapproved_conditions()) == 3
+
+
+def test_a_rule_with_every_condition_approved_has_none_unapproved(rule_data):
+    for part in ("applies_if", "exceptions"):
+        for block in rule_data[part]:
+            for condition in block["conditions"]:
+                condition["manually_approved"] = True
+    assert Rule(**rule_data).unapproved_conditions() == []
