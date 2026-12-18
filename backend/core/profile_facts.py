@@ -93,7 +93,7 @@ def total_years_in_us_across_all_stays(profile: Profile, as_of: date) -> float |
 )
 def has_petition_with_form_and_result(
     profile: Profile, as_of: date, form: str, results: list[PetitionResult]
-) -> Truth:
+) -> bool | Truth:
     if profile.petitions is None:
         return Truth.UNKNOWN
     for petition in profile.petitions:
@@ -101,5 +101,5 @@ def has_petition_with_form_and_result(
         result_counts = petition.result in results
         filed_by_date = petition.filed_on <= as_of
         if same_form and result_counts and filed_by_date:
-            return Truth.TRUE
-    return Truth.FALSE
+            return True
+    return False

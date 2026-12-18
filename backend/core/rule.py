@@ -8,25 +8,16 @@ Conditions are checked against a person's facts as of the rule's effective date.
 """
 
 from datetime import date
-from enum import StrEnum
 from typing import Annotated, Any
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 
 import core.profile_facts  # noqa: F401  (importing it registers the facts, so names can be checked)
 from core.facts import UnknownFactError, get_fact
+from core.operators import Operator
 
 # Text that must say something: blank or whitespace-only is rejected.
 NonBlank = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
-
-
-class Operator(StrEnum):
-    EQ = "eq"
-    NE = "ne"
-    GTE = "gte"
-    LTE = "lte"
-    IN = "in"
-    EXISTS = "exists"
 
 
 class _Strict(BaseModel):
