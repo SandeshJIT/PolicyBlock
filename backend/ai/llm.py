@@ -30,7 +30,10 @@ def complete(prompt: str) -> str:
     """Send one prompt and return the model's reply, asking for JSON."""
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        raise LLMError("GEMINI_API_KEY is not set. Add it to backend/.env (see .env.example).")
+        raise LLMError(
+            "GEMINI_API_KEY is not set, so only the cached sample policies work. "
+            "See the README to add a key for live extraction."
+        )
     client = genai.Client(api_key=api_key)
     try:
         response = client.models.generate_content(
