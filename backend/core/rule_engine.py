@@ -28,6 +28,7 @@ class TraceLine(BaseModel):
     """The outcome of one condition for one person."""
 
     part: str  # "applies_if" or "exceptions"
+    group: int  # which block of that part (blocks are ORed)
     fact: str
     args: dict[str, Any]
     actual: Any  # what the fact gave for this person
@@ -87,17 +88,23 @@ def _check_blocks(
 ) -> Truth:
     """TRUE if any block holds; a block holds if all its conditions do. Adds each condition to the trace."""
     block_results = []
-    for block in blocks:
-        lines = [_check_condition(part, condition, rule, profile) for condition in block.conditions]
+    for group, block in enumerate(blocks):
+        lines = [
+            _check_condition(part, group, condition, rule, profile)
+            for condition in block.conditions
+        ]
         trace.extend(lines)
         block_results.append(all_of(line.result for line in lines))
     return any_of(block_results)
 
 
-def _check_condition(part: str, condition: Condition, rule: Rule, profile: Profile) -> TraceLine:
+def _check_condition(
+    part: str, group: int, condition: Condition, rule: Rule, profile: Profile
+) -> TraceLine:
     actual = get_fact(condition.fact).evaluate(profile, rule.effective_date, **condition.args)
     return TraceLine(
         part=part,
+        group=group,
         fact=condition.fact,
         args=condition.args,
         actual=actual,

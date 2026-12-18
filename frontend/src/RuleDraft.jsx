@@ -3,22 +3,8 @@
 // and approves it, and only then can matching run.
 
 import { describeCondition, factLabel } from './describeCondition.js'
+import Item from './Item.jsx'
 import { allConditions, updateCondition } from './ruleEdits.js'
-
-// One line that expands to show where it came from, with optional buttons on the right.
-function Item({ summary, quote, className = '', actions, below, children }) {
-  return (
-    <div className={`item ${className}`}>
-      <details>
-        <summary>{summary}</summary>
-        <blockquote>“{quote}”</blockquote>
-        {children}
-      </details>
-      {actions && <div className="actions">{actions}</div>}
-      {below && <div className="below">{below}</div>}
-    </div>
-  )
-}
 
 // A key fact of the rule as a small tile: label on top, value below, quote on click.
 function Meta({ label, value, quote }) {

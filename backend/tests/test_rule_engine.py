@@ -86,3 +86,13 @@ def test_batch_result_turns_into_plain_json_for_the_api(rule):
 
 def test_finding_includes_the_persons_name(rule):
     assert evaluate(rule, PROFILES["P01"]).name == PROFILES["P01"].name
+
+
+def test_trace_lines_record_which_group_they_came_from(rule_data):
+    second_group = {"conditions": [dict(rule_data["applies_if"][0]["conditions"][0])]}
+    rule_data["applies_if"].append(second_group)
+    trace = evaluate(Rule(**rule_data), PROFILES["P01"]).trace
+    applies_groups = [line.group for line in trace if line.part == "applies_if"]
+    exception_groups = [line.group for line in trace if line.part == "exceptions"]
+    assert applies_groups == [0, 0, 1]
+    assert exception_groups == [0]

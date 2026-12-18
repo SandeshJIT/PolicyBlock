@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { evaluateRule, extractRule, getSamples } from './api.js'
 import { approveAllClear } from './ruleEdits.js'
 import PolicyInput from './PolicyInput.jsx'
+import Results from './Results.jsx'
 import RuleDraft from './RuleDraft.jsx'
 
 function App() {
@@ -53,8 +54,6 @@ function App() {
     return call('running', async () => setRun(await evaluateRule(rule)))
   }
 
-  const counts = run?.result.counts
-
   return (
     <>
       <header className="topbar">
@@ -86,24 +85,7 @@ function App() {
             running={busy === 'running'}
           />
         )}
-        {counts && (
-          <section className="card">
-            <h2 className="card-title">
-              <span className="step">3</span> Results
-            </h2>
-            <div className="counts">
-              <span className="count affected">
-                <b>{counts.affected}</b>affected
-              </span>
-              <span className="count not_affected">
-                <b>{counts.not_affected}</b>not affected
-              </span>
-              <span className="count cant_tell">
-                <b>{counts.cant_tell}</b>can't tell
-              </span>
-            </div>
-          </section>
-        )}
+        {run && <Results run={run} />}
 
         <p className="footnote">Case study prototype · Synthetic data only · Not legal advice</p>
       </main>
