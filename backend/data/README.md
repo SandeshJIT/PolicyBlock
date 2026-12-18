@@ -12,9 +12,9 @@ Golden test data for `profiles.json`, scored against `policies/opt_verification_
 | P06 | Not affected | OPT ended before the effective date |
 | P07 | Not affected | under two years in the US |
 | P08 | Not affected | not on OPT (F-1 student) |
-| P09 | Excepted | I-129 pending |
-| P10 | Excepted | I-129 approved |
-| P11 | Excepted | I-129 pending |
+| P09 | Not affected (exception) | I-129 pending |
+| P10 | Not affected (exception) | I-129 approved |
+| P11 | Not affected (exception) | I-129 pending |
 | P12 | Can't tell | entries and exits not recorded |
 | P13 | Can't tell | petitions not recorded |
 | P14 | Can't tell | entries, exits and petitions not recorded |
