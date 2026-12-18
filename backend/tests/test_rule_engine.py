@@ -3,7 +3,7 @@ import pytest
 from core.logic import Truth
 from core.profile import Status, load_profiles
 from core.rule import Rule
-from core.rule_engine import Verdict, evaluate
+from core.rule_engine import Verdict, evaluate, evaluate_all
 
 PROFILES = {profile.person_id: profile for profile in load_profiles()}
 
@@ -60,3 +60,25 @@ def test_ambiguous_condition_is_flagged_in_the_trace(rule):
     years = next(line for line in finding.trace if line.fact == "years_in_us_since_last_entry")
     assert years.ambiguous is True
     assert "continuous" in years.assumption
+
+
+def test_evaluate_all_matches_the_outcome_table(rule):
+    result = evaluate_all(rule, list(PROFILES.values()))
+    assert [finding.person_id for finding in result.findings] == list(PROFILES)
+    assert result.counts == {Verdict.AFFECTED: 4, Verdict.NOT_AFFECTED: 11, Verdict.CANT_TELL: 3}
+
+
+def test_reading_two_years_as_total_time_makes_the_depends_on_reading_group_affected(rule_data):
+    two_years = rule_data["applies_if"][0]["conditions"][1]
+    two_years["fact"] = "total_years_in_us_across_all_stays"
+    result = evaluate_all(Rule.model_validate(rule_data), list(PROFILES.values()))
+    affected = [f.person_id for f in result.findings if f.verdict is Verdict.AFFECTED]
+    assert affected == ["P01", "P02", "P03", "P04", "P15", "P16", "P17", "P18"]
+
+
+def test_batch_result_turns_into_plain_json_for_the_api(rule):
+    data = evaluate_all(rule, list(PROFILES.values())).model_dump(mode="json")
+    assert data["counts"] == {"affected": 4, "not_affected": 11, "cant_tell": 3}
+    p13 = data["findings"][12]
+    assert p13["verdict"] == "cant_tell"
+    assert p13["trace"][-1]["actual"] == "unknown"
