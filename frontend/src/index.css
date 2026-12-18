@@ -358,6 +358,15 @@ details[open] > summary::before {
   border-top: 1px dashed var(--border);
 }
 
+.and {
+  margin: 0.15rem 0 0.15rem 1.1rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .unmapped {
   margin-top: 1rem;
   color: var(--muted);
@@ -457,7 +466,7 @@ details[open] > summary::before {
   background: #f9fafb;
 }
 
-.people td:not(.reason) {
+.people tr:not(.trace-row) td:not(.reason) {
   white-space: nowrap;
 }
 
@@ -485,13 +494,9 @@ tr.open .chevron {
   margin: 0.3rem 0;
 }
 
-.trace-part {
-  display: inline-block;
-  min-width: 4.8rem;
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
+/* The trace sits in a table cell, so its part headings need less space above. */
+.trace h3 {
+  margin: 0.6rem 0 0.3rem;
 }
 
 .trace-actual {

@@ -3,6 +3,7 @@
 // and approves it, and only then can matching run.
 
 import { describeCondition, factLabel } from './describeCondition.js'
+import Groups from './Groups.jsx'
 import Item from './Item.jsx'
 import { allConditions, updateCondition } from './ruleEdits.js'
 
@@ -63,26 +64,22 @@ function Condition({ condition, onChange }) {
   )
 }
 
-// Blocks are ORed; the conditions inside one block are ANDed.
 function Blocks({ title, part, rule, onRuleChange }) {
   return (
     <>
       <h3>{title}</h3>
-      {rule[part].map((group, block) => (
-        <div key={block}>
-          {block > 0 && <p className="or">or</p>}
-          {group.conditions.map((condition, index) => {
-            const where = { part, block, index }
-            return (
-              <Condition
-                key={`${block}-${index}-${condition.fact}`}
-                condition={condition}
-                onChange={(changes) => onRuleChange(updateCondition(rule, where, changes))}
-              />
-            )
-          })}
-        </div>
-      ))}
+      <Groups
+        groups={rule[part].map((block) => block.conditions)}
+        renderItem={(condition, block, index) => (
+          <Condition
+            key={condition.fact}
+            condition={condition}
+            onChange={(changes) =>
+              onRuleChange(updateCondition(rule, { part, block, index }, changes))
+            }
+          />
+        )}
+      />
     </>
   )
 }
@@ -111,13 +108,13 @@ export default function RuleDraft({ rule, unmapped, source, onRuleChange, onRun,
       </div>
 
       <Blocks
-        title="Applies if (all in a group)"
+        title="Applies if"
         part="applies_if"
         rule={rule}
         onRuleChange={onRuleChange}
       />
       {rule.exceptions.length > 0 && (
-        <Blocks title="Except" part="exceptions" rule={rule} onRuleChange={onRuleChange} />
+        <Blocks title="Except if" part="exceptions" rule={rule} onRuleChange={onRuleChange} />
       )}
 
       {unmapped.length > 0 && (
