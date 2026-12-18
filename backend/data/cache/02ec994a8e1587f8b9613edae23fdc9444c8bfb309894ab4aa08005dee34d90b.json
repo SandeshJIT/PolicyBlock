@@ -1,0 +1,100 @@
+{
+  "is_policy": true,
+  "reason": "This document is an immigration policy notice requiring specific student groups to attend a status review meeting.",
+  "rule": {
+    "applies_if": [
+      {
+        "conditions": [
+          {
+            "fact": "status_held_on",
+            "args": {},
+            "op": "eq",
+            "value": "F-1",
+            "quote": "A student who holds F-1 status",
+            "ambiguous": false,
+            "candidate_facts": [],
+            "assumption": null,
+            "manually_approved": false
+          },
+          {
+            "fact": "total_years_in_us_across_all_stays",
+            "args": {},
+            "op": "gte",
+            "value": 5,
+            "quote": "counting all of their stays together, adds up to at least five years as of the effective date.",
+            "ambiguous": false,
+            "candidate_facts": [],
+            "assumption": null,
+            "manually_approved": false
+          }
+        ]
+      },
+      {
+        "conditions": [
+          {
+            "fact": "status_held_on",
+            "args": {},
+            "op": "eq",
+            "value": "F-1 OPT",
+            "quote": "A student who holds F-1 OPT status",
+            "ambiguous": false,
+            "candidate_facts": [],
+            "assumption": null,
+            "manually_approved": false
+          },
+          {
+            "fact": "has_petition_with_form_and_result",
+            "args": {
+              "form": "I-129",
+              "results": [
+                "denied"
+              ]
+            },
+            "op": "eq",
+            "value": true,
+            "quote": "and has a Form I-129 petition that was denied.",
+            "ambiguous": false,
+            "candidate_facts": [],
+            "assumption": null,
+            "manually_approved": false
+          }
+        ]
+      }
+    ],
+    "exceptions": [
+      {
+        "conditions": [
+          {
+            "fact": "has_petition_with_form_and_result",
+            "args": {
+              "form": "I-140",
+              "results": [
+                "pending",
+                "approved"
+              ]
+            },
+            "op": "eq",
+            "value": true,
+            "quote": "a student who has a Form I-140 petition that is pending or approved.",
+            "ambiguous": false,
+            "candidate_facts": [],
+            "assumption": null,
+            "manually_approved": false
+          }
+        ]
+      }
+    ],
+    "effective_date": "2027-05-01",
+    "effective_date_quote": "This notice takes effect on May 1, 2027.",
+    "deadline": "2027-07-31",
+    "deadline_quote": "no later than July 31, 2027.",
+    "action": "schedule a status review meeting with their Designated School Official",
+    "action_quote": "schedule a status review meeting with their Designated School Official"
+  },
+  "unmapped": [
+    {
+      "quote": "At the meeting, the student should bring a current passport and the two most recent pay statements, if any.",
+      "reason": "Documenting what items to bring to the meeting cannot be expressed using available immigration status or petition facts."
+    }
+  ]
+}

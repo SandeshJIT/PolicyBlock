@@ -84,3 +84,8 @@ def test_the_model_cannot_approve_its_own_conditions(rule_data, tmp_path):
     rule_data["applies_if"][0]["conditions"][0]["manually_approved"] = True
     result = extract_rule(POLICY_TEXT, complete=FakeModel(good_reply(rule_data)), cache_dir=tmp_path)
     assert len(result.rule.unapproved_conditions()) == 3
+
+
+def test_prompt_says_plain_years_in_the_us_wording_is_ambiguous():
+    prompt = build_prompt(POLICY_TEXT)
+    assert 'Only if the policy says neither (just "in the US for N years"), mark the condition ambiguous' in prompt
