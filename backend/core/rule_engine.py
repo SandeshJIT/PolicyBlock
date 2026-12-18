@@ -20,8 +20,8 @@ from core.rule import Block, Condition, Rule
 
 class Verdict(StrEnum):
     AFFECTED = "affected"
-    NOT_AFFECTED = "not affected"
-    CANT_TELL = "can't tell"
+    NOT_AFFECTED = "not_affected"
+    CANT_TELL = "cant_tell"
 
 
 class TraceLine(BaseModel):
@@ -46,6 +46,11 @@ class Finding(BaseModel):
     missing_fields: list[str]  # only for CANT_TELL
 
 
+class BatchResult(BaseModel):
+    findings: list[Finding]
+    counts: dict[Verdict, int]  # every verdict, including those with 0
+
+
 _VERDICTS = {
     Truth.TRUE: Verdict.AFFECTED,
     Truth.FALSE: Verdict.NOT_AFFECTED,
@@ -60,6 +65,14 @@ def evaluate(rule: Rule, profile: Profile) -> Finding:
     verdict = _VERDICTS[all_of([applies, not_(exception_applies)])]
     missing = _missing_fields(trace, profile) if verdict is Verdict.CANT_TELL else []
     return Finding(person_id=profile.person_id, verdict=verdict, trace=trace, missing_fields=missing)
+
+
+def evaluate_all(rule: Rule, profiles: list[Profile]) -> BatchResult:
+    findings = [evaluate(rule, profile) for profile in profiles]
+    counts = {verdict: 0 for verdict in Verdict}
+    for finding in findings:
+        counts[finding.verdict] += 1
+    return BatchResult(findings=findings, counts=counts)
 
 
 def _check_blocks(
