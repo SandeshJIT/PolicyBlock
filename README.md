@@ -36,6 +36,8 @@ cd backend && uv run pytest
 
 https://policyblock.onrender.com (free Render service: it sleeps when idle, so the first visit takes about a minute).
 
+Recorded walkthrough (Loom): https://www.loom.com/share/656cdbb624164d75b15a54a962babc11
+
 <details>
 <summary>Deploy settings</summary>
 
