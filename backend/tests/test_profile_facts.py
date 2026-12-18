@@ -92,10 +92,10 @@ def test_has_petition_with_form_and_result_also_checks_filing_date():
         Petition(form="I-129", filed_on=date(2027, 1, 20), result=PetitionResult.PENDING),
     ])
     pending_or_approved = [PetitionResult.PENDING, PetitionResult.APPROVED]
-    assert has_petition_with_form_and_result(profile, AS_OF, "I-129", pending_or_approved) is Truth.TRUE
+    assert has_petition_with_form_and_result(profile, AS_OF, "I-129", pending_or_approved) is True
     filed_later = date(2027, 1, 1)
-    assert has_petition_with_form_and_result(profile, filed_later, "I-129", pending_or_approved) is Truth.FALSE
-    assert has_petition_with_form_and_result(profile, AS_OF, "I-765", pending_or_approved) is Truth.FALSE
+    assert has_petition_with_form_and_result(profile, filed_later, "I-129", pending_or_approved) is False
+    assert has_petition_with_form_and_result(profile, AS_OF, "I-765", pending_or_approved) is False
 
 
 def test_has_petition_with_form_and_result_is_unknown_when_petitions_not_recorded():
