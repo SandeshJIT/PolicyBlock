@@ -88,7 +88,9 @@ def total_years_in_us_across_all_stays(profile: Profile, as_of: date) -> float |
 
 @fact(
     "has_petition_with_form_and_result",
-    "Whether the person has a petition of this form, with one of these results, filed on or before the date.",
+    "Returns true or false: whether the person has a petition of this form, "
+    "with one of these results, filed on or before the date. "
+    'Args: form (e.g. "I-129"), results (a list of "pending", "approved", "denied").',
     requires=["petitions"],
 )
 def has_petition_with_form_and_result(

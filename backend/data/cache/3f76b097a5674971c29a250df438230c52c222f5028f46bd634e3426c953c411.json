@@ -1,0 +1,69 @@
+{
+  "is_policy": true,
+  "reason": "This document is an immigration policy notice establishing a one-time employment verification requirement for certain students on OPT.",
+  "rule": {
+    "applies_if": [
+      {
+        "conditions": [
+          {
+            "fact": "status_held_on",
+            "args": {},
+            "op": "in",
+            "value": [
+              "F-1 OPT",
+              "F-1 STEM OPT"
+            ],
+            "quote": "\"OPT participant\" means a student who currently holds F-1 OPT status or F-1 STEM OPT status.",
+            "ambiguous": false,
+            "candidate_facts": [],
+            "assumption": null
+          },
+          {
+            "fact": "total_years_in_us_across_all_stays",
+            "args": {},
+            "op": "gte",
+            "value": 2,
+            "quote": "The verification requirement applies to an OPT participant who has been in the United States for two years as of the effective date of this notice.",
+            "ambiguous": false,
+            "candidate_facts": [],
+            "assumption": null
+          }
+        ]
+      }
+    ],
+    "exceptions": [
+      {
+        "conditions": [
+          {
+            "fact": "has_petition_with_form_and_result",
+            "args": {
+              "form": "I-129",
+              "results": [
+                "pending",
+                "approved"
+              ]
+            },
+            "op": "eq",
+            "value": true,
+            "quote": "This notice does not apply to a student who has a Form I-129 petition that is pending or approved.",
+            "ambiguous": false,
+            "candidate_facts": [],
+            "assumption": null
+          }
+        ]
+      }
+    ],
+    "effective_date": "2027-03-01",
+    "effective_date_quote": "This notice takes effect on March 1, 2027.",
+    "deadline": "2027-06-30",
+    "deadline_quote": "Each student to whom this notice applies must submit an employment verification to their Designated School Official no later than June 30, 2027.",
+    "action": "submit an employment verification to their Designated School Official",
+    "action_quote": "submit an employment verification to their Designated School Official"
+  },
+  "unmapped": [
+    {
+      "quote": "A student whose OPT status has ended before the effective date of this notice is not an OPT participant and is not subject to this notice.",
+      "reason": "Checking if OPT status has ended before the effective date requires historical status tracking not covered by the available facts."
+    }
+  ]
+}
