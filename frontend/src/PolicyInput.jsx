@@ -8,9 +8,11 @@ export default function PolicyInput({ samples, text, onTextChange, onDraft, load
 
   return (
     <section className="card">
-      <h2>1. Policy</h2>
-      <label>
-        Sample policy{' '}
+      <h2 className="card-title">
+        <span className="step">1</span> Policy
+      </h2>
+      <label className="field">
+        <span className="field-label">Start from a sample</span>
         <select onChange={pickSample} defaultValue="">
           <option value="">Paste your own…</option>
           {samples.map((sample) => (
@@ -20,15 +22,21 @@ export default function PolicyInput({ samples, text, onTextChange, onDraft, load
           ))}
         </select>
       </label>
-      <textarea
-        value={text}
-        onChange={(event) => onTextChange(event.target.value)}
-        placeholder="Paste the policy text here"
-        rows={6}
-      />
-      <button onClick={onDraft} disabled={loading || !text.trim()}>
-        {loading ? 'Drafting rules…' : 'Draft rules'}
-      </button>
+      <label className="field">
+        <span className="field-label">Policy text</span>
+        <textarea
+          value={text}
+          onChange={(event) => onTextChange(event.target.value)}
+          placeholder="Paste the policy text here"
+          rows={7}
+        />
+      </label>
+      <div className="row">
+        <span className="hint">{text.length.toLocaleString()} characters</span>
+        <button onClick={onDraft} disabled={loading || !text.trim()}>
+          {loading ? 'Drafting rules…' : 'Draft rules'}
+        </button>
+      </div>
     </section>
   )
 }

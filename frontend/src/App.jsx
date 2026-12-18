@@ -56,41 +56,58 @@ function App() {
   const counts = run?.result.counts
 
   return (
-    <main>
-      <h1>PolicyBlock</h1>
-      <p>Who does a new immigration policy affect, and why?</p>
-
-      <PolicyInput
-        samples={samples}
-        text={text}
-        onTextChange={setText}
-        onDraft={draftRules}
-        loading={busy === 'drafting'}
-      />
-      {error && (
-        <p className="error" role="alert">
-          {error}
-        </p>
-      )}
-      {rule && (
-        <RuleDraft
-          rule={rule}
-          unmapped={draft.unmapped}
-          source={draft.source}
-          onRuleChange={editRule}
-          onRun={runMatching}
-          running={busy === 'running'}
+    <>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <h1 className="brand">PolicyBlock</h1>
+          <p className="tagline">Who does a new immigration policy affect, and why?</p>
+        </div>
+      </header>
+      <main>
+        <PolicyInput
+          samples={samples}
+          text={text}
+          onTextChange={setText}
+          onDraft={draftRules}
+          loading={busy === 'drafting'}
         />
-      )}
-      {counts && (
-        <p className="card counts">
-          <b>{counts.affected}</b> affected · <b>{counts.not_affected}</b> not affected ·{' '}
-          <b>{counts.cant_tell}</b> can't tell
-        </p>
-      )}
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+        {rule && (
+          <RuleDraft
+            rule={rule}
+            unmapped={draft.unmapped}
+            source={draft.source}
+            onRuleChange={editRule}
+            onRun={runMatching}
+            running={busy === 'running'}
+          />
+        )}
+        {counts && (
+          <section className="card">
+            <h2 className="card-title">
+              <span className="step">3</span> Results
+            </h2>
+            <div className="counts">
+              <span className="count affected">
+                <b>{counts.affected}</b>affected
+              </span>
+              <span className="count not_affected">
+                <b>{counts.not_affected}</b>not affected
+              </span>
+              <span className="count cant_tell">
+                <b>{counts.cant_tell}</b>can't tell
+              </span>
+            </div>
+          </section>
+        )}
 
-      <p className="note">Case study prototype. Synthetic data only. Not legal advice.</p>
-    </main>
+        <p className="footnote">Case study prototype · Synthetic data only · Not legal advice</p>
+      </main>
+    </>
   )
 }
 
