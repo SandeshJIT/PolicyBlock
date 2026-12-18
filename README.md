@@ -98,3 +98,14 @@ frontend/  Vite + React, plain CSS
 ```
 
 </details>
+
+## Future scope
+
+1. **More rules:** more facts (employment, address, program dates) and rule shapes such as date windows and counts.
+2. **Roles and profiles:** role-based access control (RBAC), plus creating, editing and viewing profiles in the app.
+3. **PDF upload** for policy documents.
+4. **Chat or voice assistant** to discuss a specific policy or person, answering from the rule, the trace and the quotes.
+5. **Alerts:** automated emails or calls to affected people, and to people whose records are missing data, with an admin approving each batch.
+6. **Policy changes:** when a policy is updated, show what changed and who moved between affected and not affected.
+7. **Automatic re-checks:** re-run when records change, so "can't tell" people get a verdict once their missing data arrives.
+8. **Audit trail:** who approved which reading and when, exportable for compliance.
