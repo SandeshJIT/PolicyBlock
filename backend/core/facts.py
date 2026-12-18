@@ -1,10 +1,10 @@
 """Fact registry.
 
 A fact is a function that works out one value from a profile's raw data,
-e.g. status_on(profile, as_of) gives the status the person held on that date.
+e.g. status_held_on(profile, as_of) gives the status the person held on that date.
 
 The registry is a dictionary from each fact's name to its details. The AI writes
-rules using fact names ("status_on"); the rules engine uses the registry to turn
+rules using fact names ("status_held_on"); the rules engine uses the registry to turn
 a name back into code it can run.
 """
 
@@ -41,8 +41,8 @@ class FactRegistry:
     def fact(self, name: str, description: str, requires: list[str]):
         """Decorator that adds a function to the registry:
 
-        @registry.fact("status_on", "Status held on a date", requires=["status_history"])
-        def status_on(profile, as_of): ...
+        @registry.fact("status_held_on", "Status held on a date", requires=["status_history"])
+        def status_held_on(profile, as_of): ...
         """
 
         def register(function: Callable) -> Callable:
