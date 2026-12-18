@@ -32,6 +32,19 @@ Tests:
 cd backend && uv run pytest
 ```
 
+## Deploy (Render)
+
+Live at https://policyblock.onrender.com. It's one free web service: the build makes the React app, and FastAPI serves both the dashboard and the API from one URL. Free services sleep when idle, so the first visit after a break takes about a minute.
+
+To set it up, create a **Web Service** from this repo, leave Root Directory empty, and use:
+
+| Setting | Value |
+|---|---|
+| Build command | `pip install uv && cd backend && uv sync --locked --no-dev && cd ../frontend && npm ci && npm run build` |
+| Start command | `cd backend && .venv/bin/uvicorn api.main:app --host 0.0.0.0 --port $PORT` |
+| Health check path | `/api/health` |
+| Environment | `UV_PYTHON_DOWNLOADS=never`, and optionally `GEMINI_API_KEY` |
+
 ## Sample inputs and outputs
 
 | Input | Output |
@@ -44,9 +57,9 @@ Policies are in `backend/data/policies/`, profiles in `backend/data/profiles.jso
 
 ## Scope
 
-- **Built:** AI extraction (quotes, ambiguity flags, unmapped requirements, rejection of non-policies, cache), approval enforced in UI and API, three-valued rule engine, results dashboard with per-person trace. 136 backend tests.
+- **Built:** AI extraction (quotes, ambiguity flags, unmapped requirements, rejection of non-policies, cache), approval enforced in UI and API, three-valued rule engine, results dashboard with per-person trace, Render deploy. 138 backend tests.
 - **Simplified:** profiles from a JSON file, runs kept in memory, paste only (no upload), no login.
-- **Deferred:** alerts, quote verification, auto-repair of bad AI output, extraction eval, deployment.
+- **Deferred:** alerts, quote verification, auto-repair of bad AI output, extraction eval.
 
 ## Time and AI use
 

@@ -1,4 +1,5 @@
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 import api.main
@@ -83,3 +84,26 @@ def test_a_saved_run_can_be_fetched_by_its_id(rule_data):
 
 def test_an_unknown_run_id_is_404():
     assert client.get("/api/runs/nope").status_code == 404
+
+
+def app_with_health_route() -> FastAPI:
+    app = FastAPI()
+    app.get("/api/health")(lambda: {"status": "ok"})
+    return app
+
+
+def test_serves_the_frontend_build_at_the_root_and_keeps_the_api(tmp_path):
+    (tmp_path / "index.html").write_text("<h1>PolicyBlock</h1>")
+    app = app_with_health_route()
+    api.main.serve_frontend(app, tmp_path)
+    client = TestClient(app)
+
+    assert "PolicyBlock" in client.get("/").text
+    assert client.get("/api/health").json() == {"status": "ok"}
+
+
+def test_skips_the_frontend_when_it_has_not_been_built(tmp_path):
+    app = app_with_health_route()
+    api.main.serve_frontend(app, tmp_path / "missing")
+
+    assert TestClient(app).get("/").status_code == 404
