@@ -4,6 +4,7 @@
 import { Fragment, useState } from 'react'
 
 import { describeCondition } from './describeCondition.js'
+import Groups from './Groups.jsx'
 import Item from './Item.jsx'
 
 const VERDICTS = [
@@ -51,27 +52,39 @@ function shortReason(finding) {
   return `Doesn't meet: ${unmet.map(describeLine).join(', or ')}`
 }
 
+const PARTS = [
+  { part: 'applies_if', title: 'Applies if' },
+  { part: 'exceptions', title: 'Except if' },
+]
+
+function TraceLine({ line }) {
+  return (
+    <Item
+      quote={line.quote}
+      summary={describeLine(line)}
+      actions={
+        <>
+          <span className="trace-actual">{formatActual(line.actual)}</span>
+          <span className={`badge result-${line.result}`}>{RESULT_LABELS[line.result]}</span>
+        </>
+      }
+    />
+  )
+}
+
 function Trace({ trace }) {
   return (
     <div className="trace">
-      {trace.map((line, index) => (
-        <Item
-          key={index}
-          quote={line.quote}
-          summary={
-            <>
-              <span className="trace-part">{line.part === 'exceptions' ? 'Except' : 'Applies if'}</span>
-              {describeLine(line)}
-            </>
-          }
-          actions={
-            <>
-              <span className="trace-actual">{formatActual(line.actual)}</span>
-              <span className={`badge result-${line.result}`}>{RESULT_LABELS[line.result]}</span>
-            </>
-          }
-        />
-      ))}
+      {PARTS.map(({ part, title }) => {
+        const groups = groupsOf(trace, part)
+        if (groups.length === 0) return null
+        return (
+          <Fragment key={part}>
+            <h3>{title}</h3>
+            <Groups groups={groups} renderItem={(line) => <TraceLine line={line} />} />
+          </Fragment>
+        )
+      })}
     </div>
   )
 }
