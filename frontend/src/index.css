@@ -2,14 +2,141 @@ body {
   margin: 0;
   font-family: system-ui, -apple-system, sans-serif;
   line-height: 1.5;
-  background: #fff;
+  background: #f6f7f9;
   color: #111;
 }
 
 main {
-  max-width: 720px;
-  margin: 3rem auto;
+  max-width: 820px;
+  margin: 2.5rem auto;
   padding: 0 1rem;
+}
+
+h1 {
+  margin-bottom: 0;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+h3 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e2e4e8;
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+select {
+  max-width: 100%;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0.75rem 0;
+  padding: 0.6rem;
+  border: 1px solid #cfd3da;
+  border-radius: 6px;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #1f4fd1;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #9aa6c4;
+  cursor: not-allowed;
+}
+
+.badge {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: #e8ecf5;
+  color: #34405a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.badge.warn {
+  background: #fff1d6;
+  color: #8a5a00;
+}
+
+blockquote {
+  margin: 0.25rem 0 0;
+  padding-left: 0.6rem;
+  border-left: 3px solid #d5d9e0;
+  color: #555;
+  font-size: 0.875rem;
+}
+
+.item {
+  margin: 0.35rem 0;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #e2e4e8;
+  border-radius: 8px;
+}
+
+.item.warn {
+  border-color: #f0c36a;
+  background: #fffaf0;
+}
+
+.item summary,
+.unmapped summary {
+  cursor: pointer;
+}
+
+.item blockquote {
+  margin-top: 0.4rem;
+}
+
+.assumption {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+}
+
+.or {
+  margin: 0.2rem 0;
+  color: #666;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.unmapped {
+  margin-top: 1rem;
+  color: #555;
+}
+
+.error {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #fde8e8;
+  color: #8a1c1c;
 }
 
 .note {

@@ -60,7 +60,10 @@ def _stays_in_us_up_to(profile: Profile, as_of: date) -> list[tuple[date, date |
 
 @fact(
     "years_in_us_since_last_entry",
-    "Years in the US since the person's last entry, without leaving; 0 if outside the US on the date.",
+    "Years in the US since the person's last entry, without leaving; 0 if outside the US on the date. "
+    "Use when the policy says continuous, without leaving, or since the most recent arrival. "
+    'Only if the policy says neither (just "in the US for N years"), mark the condition ambiguous '
+    "with both year facts as candidates; otherwise it is not ambiguous.",
     requires=["entries", "exits"],
 )
 def years_in_us_since_last_entry(profile: Profile, as_of: date) -> float | Truth:
@@ -75,7 +78,10 @@ def years_in_us_since_last_entry(profile: Profile, as_of: date) -> float | Truth
 
 @fact(
     "total_years_in_us_across_all_stays",
-    "Total years the person has spent in the US across all stays, up to the date.",
+    "Total years the person has spent in the US across all stays, up to the date. "
+    "Use when the policy says all stays, in total, or counting every stay together. "
+    'Only if the policy says neither (just "in the US for N years"), mark the condition ambiguous '
+    "with both year facts as candidates; otherwise it is not ambiguous.",
     requires=["entries", "exits"],
 )
 def total_years_in_us_across_all_stays(profile: Profile, as_of: date) -> float | Truth:

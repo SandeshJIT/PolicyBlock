@@ -1,0 +1,69 @@
+{
+  "is_policy": true,
+  "reason": "This document is a synthetic immigration policy notice detailing residence history attestation requirements for certain F-1 practical training participants.",
+  "rule": {
+    "applies_if": [
+      {
+        "conditions": [
+          {
+            "fact": "status_held_on",
+            "args": {},
+            "op": "in",
+            "value": [
+              "F-1 OPT",
+              "F-1 STEM OPT"
+            ],
+            "quote": "holds F-1 OPT status or F-1 STEM OPT status",
+            "ambiguous": false,
+            "candidate_facts": [],
+            "assumption": null,
+            "manually_approved": false
+          },
+          {
+            "fact": "total_years_in_us_across_all_stays",
+            "args": {},
+            "op": "gte",
+            "value": 3,
+            "quote": "lived in the United States for at least three years.",
+            "ambiguous": true,
+            "candidate_facts": [
+              "total_years_in_us_across_all_stays",
+              "years_in_us_since_last_entry"
+            ],
+            "assumption": "Since the policy refers to living in the US for at least three years without specifying continuous presence or since last entry, total years across all stays is the most appropriate interpretation.",
+            "manually_approved": false
+          }
+        ]
+      }
+    ],
+    "exceptions": [
+      {
+        "conditions": [
+          {
+            "fact": "has_petition_with_form_and_result",
+            "args": {
+              "form": "I-129",
+              "results": [
+                "approved"
+              ]
+            },
+            "op": "eq",
+            "value": true,
+            "quote": "has a Form I-129 petition that is approved",
+            "ambiguous": false,
+            "candidate_facts": [],
+            "assumption": null,
+            "manually_approved": false
+          }
+        ]
+      }
+    ],
+    "effective_date": "2027-06-01",
+    "effective_date_quote": "This notice takes effect on June 1, 2027.",
+    "deadline": "2027-08-29",
+    "deadline_quote": "no later than August 29, 2027.",
+    "action": "sign a residence history attestation and return it to their Designated School Official",
+    "action_quote": "sign a residence history attestation and return it to their Designated School Official"
+  },
+  "unmapped": []
+}
