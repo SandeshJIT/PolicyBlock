@@ -26,3 +26,4 @@ function postJson(path, data) {
 
 export const getSamples = () => request('/api/samples')
 export const extractRule = (text) => postJson('/api/extract', { text })
+export const evaluateRule = (rule) => postJson('/api/evaluate', { rule })

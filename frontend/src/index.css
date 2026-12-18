@@ -94,15 +94,36 @@ blockquote {
 }
 
 .item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
   margin: 0.35rem 0;
   padding: 0.45rem 0.7rem;
   border: 1px solid #e2e4e8;
   border-radius: 8px;
 }
 
+.item {
+  flex-wrap: wrap;
+}
+
+.item details {
+  flex: 1;
+}
+
+.below {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+}
+
 .item.warn {
   border-color: #f0c36a;
   background: #fffaf0;
+}
+
+.item.approved {
+  border-color: #8fd1a5;
+  background: #f3fbf6;
 }
 
 .item summary,
@@ -112,6 +133,31 @@ blockquote {
 
 .item blockquote {
   margin-top: 0.4rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+button.small {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+button.small.approved {
+  background: #1d7a43;
+}
+
+.run {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
+.counts {
+  margin: 1.25rem 0;
 }
 
 .assumption {

@@ -1,71 +1,120 @@
-// The AI's draft rule as short lines. Click a line to see the policy quote it came from.
+// Step 2: the AI's draft rule, which the admin reviews. Click a line to see its policy quote.
+// Clear conditions are approved already; for each ambiguous one the admin picks a reading
+// and approves it, and only then can matching run.
 
 import { describeCondition, factLabel } from './describeCondition.js'
+import { allConditions, updateCondition } from './ruleEdits.js'
 
-// One line that expands to show where it came from.
-function Item({ summary, quote, warn, children }) {
+// One line that expands to show where it came from, with optional buttons on the right.
+function Item({ summary, quote, className = '', actions, below, children }) {
   return (
-    <details className={warn ? 'item warn' : 'item'}>
-      <summary>{summary}</summary>
-      <blockquote>“{quote}”</blockquote>
-      {children}
-    </details>
+    <div className={`item ${className}`}>
+      <details>
+        <summary>{summary}</summary>
+        <blockquote>“{quote}”</blockquote>
+        {children}
+      </details>
+      {actions && <div className="actions">{actions}</div>}
+      {below && <div className="below">{below}</div>}
+    </div>
   )
 }
 
-function Condition({ condition }) {
-  const others = condition.candidate_facts.filter((fact) => fact !== condition.fact).map(factLabel)
+function Condition({ condition, onChange }) {
+  if (!condition.ambiguous) {
+    return <Item summary={describeCondition(condition)} quote={condition.quote} />
+  }
+  const approved = condition.manually_approved
   return (
     <Item
-      warn={condition.ambiguous}
+      className={approved ? 'approved' : 'warn'}
       quote={condition.quote}
       summary={
         <>
-          {condition.ambiguous && <span className="badge warn">Ambiguous</span>}
+          <span className="badge warn">Ambiguous</span>
           {describeCondition(condition)}
         </>
       }
+      below={
+        <label>
+          Reading:{' '}
+          <select
+            value={condition.fact}
+            // A new reading needs its own approval.
+            onChange={(event) => onChange({ fact: event.target.value, manually_approved: false })}
+          >
+            {condition.candidate_facts.map((fact) => (
+              <option key={fact} value={fact}>
+                {factLabel(fact)}
+              </option>
+            ))}
+          </select>
+        </label>
+      }
+      actions={
+        <button
+          className={approved ? 'small approved' : 'small'}
+          onClick={() => onChange({ manually_approved: !approved })}
+        >
+          {approved ? '✓ Approved' : 'Approve'}
+        </button>
+      }
     >
-      {condition.ambiguous && (
-        <p className="assumption">
-          Could also mean: {others.join(', ')}. <em>{condition.assumption}</em>
-        </p>
-      )}
+      <p className="assumption">
+        AI's reasoning: <em>{condition.assumption}</em>
+      </p>
     </Item>
   )
 }
 
 // Blocks are ORed; the conditions inside one block are ANDed.
-function Blocks({ title, blocks }) {
+function Blocks({ title, part, rule, onRuleChange }) {
   return (
     <>
       <h3>{title}</h3>
-      {blocks.map((block, index) => (
-        <div key={index}>
-          {index > 0 && <p className="or">or</p>}
-          {block.conditions.map((condition, i) => (
-            <Condition key={i} condition={condition} />
-          ))}
+      {rule[part].map((group, block) => (
+        <div key={block}>
+          {block > 0 && <p className="or">or</p>}
+          {group.conditions.map((condition, index) => {
+            const where = { part, block, index }
+            return (
+              <Condition
+                key={`${block}-${index}-${condition.fact}`}
+                condition={condition}
+                onChange={(changes) => onRuleChange(updateCondition(rule, where, changes))}
+              />
+            )
+          })}
         </div>
       ))}
     </>
   )
 }
 
-export default function RuleDraft({ draft }) {
-  const { rule, unmapped, source } = draft
+function runLabel(waiting, running) {
+  if (running) return 'Running…'
+  if (waiting > 0) return `Approve ${waiting} ambiguous condition(s) to run`
+  return 'Run matching'
+}
+
+export default function RuleDraft({ rule, unmapped, source, onRuleChange, onRun, running }) {
+  const waiting = allConditions(rule).filter((condition) => !condition.manually_approved).length
+  const canRun = waiting === 0 && !running
+
   return (
     <section className="card">
       <h2>
-        2. Draft rules <span className="badge">{source === 'cached' ? 'cached' : 'live AI'}</span>
+        2. Review rules <span className="badge">{source === 'cached' ? 'cached' : 'live AI'}</span>
       </h2>
 
       <Item summary={<><b>Effective</b> {rule.effective_date}</>} quote={rule.effective_date_quote} />
       <Item summary={<><b>Deadline</b> {rule.deadline}</>} quote={rule.deadline_quote} />
       <Item summary={<><b>Action</b> {rule.action}</>} quote={rule.action_quote} />
 
-      <Blocks title="Applies if (all in a group)" blocks={rule.applies_if} />
-      {rule.exceptions.length > 0 && <Blocks title="Except" blocks={rule.exceptions} />}
+      <Blocks title="Applies if (all in a group)" part="applies_if" rule={rule} onRuleChange={onRuleChange} />
+      {rule.exceptions.length > 0 && (
+        <Blocks title="Except" part="exceptions" rule={rule} onRuleChange={onRuleChange} />
+      )}
 
       {unmapped.length > 0 && (
         <details className="unmapped">
@@ -75,6 +124,12 @@ export default function RuleDraft({ draft }) {
           ))}
         </details>
       )}
+
+      <div className="run">
+        <button onClick={onRun} disabled={!canRun}>
+          {runLabel(waiting, running)}
+        </button>
+      </div>
     </section>
   )
 }
