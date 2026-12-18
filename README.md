@@ -12,7 +12,7 @@ Synthetic data only. Not legal advice.
 
 ## Quick start
 
-Needs [uv](https://docs.astral.sh/uv/) and Node.js 20+.
+Needs [uv](https://docs.astral.sh/uv/) and Node.js 22.12+.
 
 ```bash
 cd backend && uv sync && uv run uvicorn api.main:app --reload
@@ -68,7 +68,7 @@ Policies are in `backend/data/policies/`, profiles in `backend/data/profiles.jso
 
 ## Time and AI use
 
-About **4 h 18 min** of active build time, measured from the session log with breaks over 10 minutes left out.
+About **3 h 44 min** of active build time, measured from the session log with breaks over 10 minutes left out. Upfront planning and Jira setup (about 35 min) is not counted.
 
 - **Claude Code** built it story by story (Jira, one branch and PR each). Backend was test-first and I reviewed every change; frontend was more AI-written and checked by hand in a browser preview.
 - **Gemini** only drafts rules. Its output is validated, every condition needs a quote, it can't approve itself, and the verdicts come from code.
@@ -78,13 +78,12 @@ About **4 h 18 min** of active build time, measured from the session log with br
 
 | Part | Active time |
 |---|---|
-| Planning, Jira stories, repo setup | 0:34 |
 | Data: profile model, sample policy, 18 profiles | 0:32 |
 | Engine: logic, facts, rule model, operators, batch run | 1:35 |
 | AI extraction: prompt, Gemini client, retry, cache | 0:31 |
 | API endpoints | 0:20 |
 | Dashboard: draft, review, results, trace | 0:46 |
-| **Total** | **4:18** |
+| **Total** | **3:44** |
 
 </details>
 
